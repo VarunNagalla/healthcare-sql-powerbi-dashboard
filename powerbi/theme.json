@@ -1,0 +1,10 @@
+{
+  "name": "Healthcare KPI (synthetic)",
+  "dataColors": ["#257de0", "#f47230", "#00b894", "#6a4ce2", "#ee7fac", "#008a17", "#f2a600", "#ec4647"],
+  "background": "#FFFFFF",
+  "foreground": "#191919",
+  "tableAccent": "#257de0",
+  "good": "#008a17",
+  "neutral": "#f2a600",
+  "bad": "#ec4647"
+}

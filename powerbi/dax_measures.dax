@@ -1,0 +1,112 @@
+// =====================================================================
+// DAX measures  (create a blank "_Measures" table and add these)
+// Model: see images/data_model.svg and powerbi/BUILD_PBIX.md
+// =====================================================================
+
+// ---- Financial ----
+Total Billed = SUM ( fact_claim[billed_amount] )
+Total Allowed = SUM ( fact_claim[allowed_amount] )
+Total Paid = SUM ( fact_claim[paid_amount] )
+Claim Count = COUNTROWS ( fact_claim )
+
+Denied Claims =
+CALCULATE ( [Claim Count], fact_claim[claim_status] = "Denied" )
+
+Denial Rate =
+DIVIDE ( [Denied Claims], [Claim Count] )
+
+Collection Rate =
+DIVIDE ( [Total Paid], [Total Allowed] )
+
+Avg Days to Payment =
+CALCULATE (
+    AVERAGE ( fact_claim[days_to_payment] ),
+    fact_claim[claim_status] = "Paid"
+)
+
+// ---- Time intelligence (dim_date marked as date table) ----
+Paid YTD =
+TOTALYTD ( [Total Paid], dim_date[date_key] )
+
+Paid Prior Year =
+CALCULATE ( [Total Paid], SAMEPERIODLASTYEAR ( dim_date[date_key] ) )
+
+Paid YoY % =
+DIVIDE ( [Total Paid] - [Paid Prior Year], [Paid Prior Year] )
+
+Paid Rolling 3M =
+CALCULATE (
+    [Total Paid],
+    DATESINPERIOD ( dim_date[date_key], MAX ( dim_date[date_key] ), -3, MONTH )
+)
+
+// ---- Utilization ----
+Encounters =
+CALCULATE (
+    COUNTROWS ( fact_encounter ),
+    USERELATIONSHIP ( fact_encounter[admit_date], dim_date[date_key] )
+)
+
+Members = DISTINCTCOUNT ( dim_patient[patient_id] )
+
+Encounters per 1,000 Members =
+DIVIDE ( [Encounters], CALCULATE ( [Members], ALL ( fact_encounter ) ) ) * 1000
+
+ED Visits =
+CALCULATE ( [Encounters], fact_encounter[encounter_type] = "Emergency" )
+
+Average Length of Stay =
+CALCULATE (
+    AVERAGE ( fact_encounter[length_of_stay_days] ),
+    fact_encounter[encounter_type] = "Inpatient",
+    USERELATIONSHIP ( fact_encounter[admit_date], dim_date[date_key] )
+)
+
+// 30-day readmission: for each inpatient stay, is there another inpatient
+// admission for the same patient within 30 days after discharge?
+Readmissions 30D =
+VAR Stays =
+    FILTER ( fact_encounter, fact_encounter[encounter_type] = "Inpatient" )
+RETURN
+    SUMX (
+        Stays,
+        VAR p = fact_encounter[patient_id]
+        VAR d = fact_encounter[discharge_date]
+        VAR e = fact_encounter[encounter_id]
+        RETURN
+            IF (
+                NOT ISEMPTY (
+                    FILTER (
+                        ALL ( fact_encounter ),
+                        fact_encounter[patient_id] = p
+                            && fact_encounter[encounter_type] = "Inpatient"
+                            && fact_encounter[encounter_id] <> e
+                            && fact_encounter[admit_date] >= d
+                            && fact_encounter[admit_date] <= d + 30
+                    )
+                ),
+                1
+            )
+    )
+
+Readmission Rate 30D =
+DIVIDE (
+    [Readmissions 30D],
+    CALCULATE ( COUNTROWS ( fact_encounter ), fact_encounter[encounter_type] = "Inpatient" )
+)
+
+// ---- Ranking ----
+Provider Paid Rank =
+IF (
+    HASONEVALUE ( dim_provider[provider_id] ),
+    RANKX ( ALLSELECTED ( dim_provider[provider_id] ), [Total Paid], , DESC, DENSE )
+)
+
+// ---- Data quality ----
+DQ Failed Rows = SUM ( dq_check_summary[failed_rows] )
+DQ Rules Passing =
+COUNTROWS ( FILTER ( dq_check_summary, dq_check_summary[failed_rows] = 0 ) )
+
+// ---- Conditional formatting helper ----
+Denial Rate Color =
+SWITCH ( TRUE (), [Denial Rate] >= 0.12, "#ec4647", [Denial Rate] >= 0.09, "#f2a600", "#008a17" )
