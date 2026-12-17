@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets / local config
+.env
+*.env
+.pgpass
+
+# Generated KPI exports (rebuild with scripts/run_all.sh)
+exports/
+
+# Power BI temp/backup files (the .pbix itself may be committed)
+*.pbix.bak
+~$*.pbix
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
