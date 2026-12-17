@@ -27,7 +27,7 @@ validates the data with SQL quality rules, publishes KPI views, and documents a 
 
 ```mermaid
 xychart-beta
-    title "Paid by month, USD K (line = 3-month avg)"
+    title "Paid amount by service month (USD thousands): monthly bars, 3-month rolling average line"
     x-axis ["Jan 24", "Feb 24", "Mar 24", "Apr 24", "May 24", "Jun 24", "Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25"]
     y-axis "Paid (USD thousands)" 0 --> 550
     bar [403, 266, 225, 458, 345, 353, 273, 484, 400, 350, 406, 293, 274, 284, 396, 392, 452, 454, 369, 356, 420, 328, 511, 342]
