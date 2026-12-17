@@ -6,6 +6,8 @@ This folder holds everything needed to build the Power BI report on top of the S
 `sql/postgres/`: Power Query (M) queries, 24 DAX measures, a report theme and a step-by-step
 build guide ([BUILD_PBIX.md](BUILD_PBIX.md)). All data is synthetic.
 
+![Dashboard overview](../assets/dashboard_overview.png)
+
 ### Headline numbers (Overview page cards)
 
 | Total paid | Claims | Denial rate | Avg days to payment | 30-day readmission rate |
