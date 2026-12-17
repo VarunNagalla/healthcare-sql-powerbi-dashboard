@@ -21,6 +21,10 @@ validates the data with SQL quality rules, publishes KPI views, and documents a 
 
 ## Dashboard preview
 
+![Healthcare Claims & Utilization dashboard: KPI cards, paid amount trend, denials by reason, top providers, utilization by payer and denial rate trend](assets/dashboard_overview.png)
+
+<sub>Full dashboard image rendered from the SQL KPI views by the [Chart images](.github/workflows/charts.yml) workflow. Synthetic data.</sub>
+
 | Total paid | Claims | Denial rate | Avg days to payment | 30-day readmission rate |
 |:---:|:---:|:---:|:---:|:---:|
 | **$8.84M** | **5,128** | **10.3%** | **33.4** | **1.1%** |
@@ -77,6 +81,8 @@ flowchart LR
 | `analytics` | `kpi_claims_monthly`, `kpi_readmissions`, `kpi_provider_scorecard`, `kpi_denial_pareto`, `kpi_utilization_by_payer` | KPI logic in SQL so it is testable and reusable |
 
 ## Data model
+
+![Star schema data model](assets/data_model.png)
 
 ```mermaid
 erDiagram
@@ -177,6 +183,8 @@ discharge-before-admit, orphan patient reference) so the quality rules can be sh
 Full page-by-page description: [`powerbi/README.md`](powerbi/README.md).
 
 ### Data quality page
+
+![Data-quality rule results](assets/data_quality.png)
 
 ```mermaid
 xychart-beta
