@@ -1,0 +1,61 @@
+name: Chart images
+
+# Rebuilds the PNG chart images in assets/ from the synthetic data and commits them.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/charts.yml"
+      - "scripts/render_previews.py"
+      - "data/generate_synthetic_data.py"
+      - "sql/postgres/**"
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: healthcare
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres   # throwaway password for the ephemeral CI container only
+      PGDATABASE: healthcare
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get install -y fonts-dejavu-core
+      - run: pip install -r requirements.txt cairosvg
+      - name: Build database and export KPI views
+        run: bash scripts/run_all.sh
+      - name: Render charts
+        run: |
+          python scripts/render_previews.py
+          mkdir -p assets
+          python - <<'PY'
+          import cairosvg
+          for name, width in [("dashboard_overview", 1800), ("data_quality", 1400), ("data_model", 1400)]:
+              cairosvg.svg2png(url=f"images/{name}.svg", write_to=f"assets/{name}.png",
+                               output_width=width, background_color="white")
+              print("wrote assets/" + name + ".png")
+          PY
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add assets/*.png
+          git diff --cached --quiet && echo "No chart changes" && exit 0
+          git commit -m "Update chart images in assets/"
+          git push
