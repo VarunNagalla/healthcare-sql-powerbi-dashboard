@@ -10,7 +10,8 @@ venv/
 *.env
 .pgpass
 
-# Generated KPI exports (rebuild with scripts/run_all.sh)
+# Generated data (rebuild with data/generate_synthetic_data.py and scripts/run_all.sh)
+data/raw/*.csv
 exports/
 
 # Power BI temp/backup files (the .pbix itself may be committed)
