@@ -28,7 +28,7 @@ build guide ([BUILD_PBIX.md](BUILD_PBIX.md)). All data is synthetic.
 
 ```mermaid
 xychart-beta
-    title "Paid amount by service month (USD thousands): monthly bars, 3-month rolling average line"
+    title "Paid by month, USD K (line = 3-month avg)"
     x-axis ["Jan 24", "Feb 24", "Mar 24", "Apr 24", "May 24", "Jun 24", "Jul 24", "Aug 24", "Sep 24", "Oct 24", "Nov 24", "Dec 24", "Jan 25", "Feb 25", "Mar 25", "Apr 25", "May 25", "Jun 25", "Jul 25", "Aug 25", "Sep 25", "Oct 25", "Nov 25", "Dec 25"]
     y-axis "Paid (USD thousands)" 0 --> 550
     bar [403, 266, 225, 458, 345, 353, 273, 484, 400, 350, 406, 293, 274, 284, 396, 392, 452, 454, 369, 356, 420, 328, 511, 342]
@@ -45,7 +45,7 @@ xychart-beta
 
 ```mermaid
 xychart-beta
-    title "Top 10 providers by paid amount (USD thousands)"
+    title "Top 10 providers by paid, USD K"
     x-axis ["P0011", "P0051", "P0020", "P0045", "P0052", "P0040", "P0012", "P0001", "P0043", "P0054"]
     y-axis "Paid (USD thousands)" 0 --> 295
     bar [257, 244, 242, 236, 234, 231, 227, 204, 198, 198]
