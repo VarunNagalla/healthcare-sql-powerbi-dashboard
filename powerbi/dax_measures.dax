@@ -1,6 +1,6 @@
 // =====================================================================
 // DAX measures  (create a blank "_Measures" table and add these)
-// Model: see images/data_model.svg and powerbi/BUILD_PBIX.md
+// Model: see the README data model and powerbi/BUILD_PBIX.md
 // =====================================================================
 
 // ---- Financial ----

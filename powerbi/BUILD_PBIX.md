@@ -24,7 +24,7 @@ needs is version-controlled here: Power Query (M), DAX measures, theme and model
 4. **Close & Apply.**
 
 ## 3. Model (Model view)
-See `../images/data_model.svg`.
+See the data model diagram in the main [README](../README.md#data-model).
 
 | From (one) | To (many) | Active |
 |---|---|---|
@@ -52,5 +52,5 @@ Apply the theme with **View > Themes > Browse for themes > `theme.json`**.
 
 ## 6. Save
 Save as `powerbi/healthcare_claims_dashboard.pbix`, then take screenshots of each page
-into `images/` and add them to the README. The `.gitignore` does not exclude `.pbix`,
+and add them to the README. The `.gitignore` does not exclude `.pbix`,
 so the file can be committed once it is built.
